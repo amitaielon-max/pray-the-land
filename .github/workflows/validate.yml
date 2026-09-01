@@ -27,4 +27,9 @@ jobs:
         run: npm run build:films
 
       - name: Verify generated pages are current
-        run: git diff --exit-code
+        run: |
+          changes="$(git status --porcelain)"
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi

@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://pray-the-land-golan.netlify.app';
+const SITE = 'https://pray-the-land-tai-golan.netlify.app';
 const WHATSAPP = 'https://wa.me/972544442054?text=Tai%2C%20I%20am%20sending%20you%20my%20film%20from%20my%20side%20of%20the%20wall';
 
 function fail(msg) {
