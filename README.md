@@ -2,7 +2,7 @@
 
 [![Validate site](https://github.com/amitaielon-max/pray-the-land/actions/workflows/validate.yml/badge.svg)](https://github.com/amitaielon-max/pray-the-land/actions/workflows/validate.yml)
 
-Weekly prayers, films, and Scripture reflections from Havat HaChaim in Israel's Golan Heights.
+The public companion repository for Pray the Land: selected pages, film-publishing tools, and Scripture storytelling from Havat HaChaim in Israel's Golan Heights.
 
 [Visit Pray the Land](https://pray-the-land-golan.netlify.app)
 
@@ -10,11 +10,11 @@ Weekly prayers, films, and Scripture reflections from Havat HaChaim in Israel's 
 
 ## About the project
 
-Pray the Land connects a worldwide wall of watchmen with the places where the biblical story unfolded. The site brings together weekly letters, short films, an interactive map of biblical sites, and the story of Havat HaChaim's work of hospitality and healing.
+Pray the Land connects a worldwide wall of watchmen with the places where the biblical story unfolded. This repository holds selected public pages and reusable film, letter, and book tooling. The current production website is maintained separately and is linked above.
 
 ## How it is built
 
-The site is intentionally lightweight: static HTML, CSS, JavaScript, and images, published through Netlify. Film metadata lives in `data/films.json`; a small Node.js generator keeps the film index and individual share pages consistent.
+The project is intentionally lightweight: static HTML, CSS, JavaScript, and images. Film metadata lives in `data/films.json`; a small Node.js generator keeps the film index and individual share pages consistent. The included Netlify configuration can build and publish this static companion project, but this repository is not the production source of record.
 
 ## Local preview
 
@@ -41,7 +41,7 @@ Edit `data/films.json` and add one entry:
 }
 ```
 
-Commit and push. Netlify runs `npm run build:films` on every deploy, which regenerates the film cards on `films.html` (newest first) and writes a share page at `/f/<slug>.html` for every film. No HTML is edited by hand.
+Run `npm run build:films` after editing. It regenerates the film cards on `films.html` (newest first) and writes a share page at `/f/<slug>.html` for every film. The automated repository check confirms those generated pages stay current.
 
 Video is never hosted in this repository. Films are unlisted YouTube embeds.
 
