@@ -7,10 +7,9 @@ ever uploaded from here.
 
 ## The flow
 
-1. **Ingest.** Tai drops raw clips in the Google Drive folder "Raw Films"
-   (id in `tools/editing.config.json`). In a session they are fetched into
-   `raw-films/` (gitignored). On a local machine, point `rawDir` at the
-   Google Drive for Desktop synced folder instead.
+1. **Ingest.** Copy or sync raw clips from the private source folder into
+   `raw-films/` (gitignored). On a local machine, you can instead pass the
+   Google Drive for Desktop synced folder directly to the editing command.
 2. **Shot log.** `npm run shotlog` probes every clip and writes
    `shotlog.md`. `npm run silences -- <clip>` lists dead air.
    `npm run transcribe -- <clip>` writes an SRT of what Tai says.

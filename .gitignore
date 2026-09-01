@@ -1,5 +1,11 @@
 node_modules/
 letters-out/
+.DS_Store
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
 
 # editing room: footage and renders never enter git or Netlify
 output/

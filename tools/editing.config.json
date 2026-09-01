@@ -1,11 +1,6 @@
 {
   "rawDir": "raw-films",
   "usedDirName": "used",
-  "driveRawFolder": {
-    "name": "Raw Films",
-    "id": "1OVbHIYPvg6Jcffx1F7uv4jShuMLD4Z3e",
-    "note": "Tai drops raw phone clips here. In cloud sessions Claude fetches them into rawDir; on a local machine point rawDir at the Google Drive for Desktop synced folder instead."
-  },
   "outputDir": "output",
   "musicDir": "assets/music",
   "cardsDir": "assets/cards",
