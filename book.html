@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Letters from the Land · The Book · Pray the Land</title>
 <meta name="description" content="Thirteen letters from the Golan Heights. The complete Pray the Land book, free for every watchman on the wall.">
+<meta property="og:title" content="Letters from the Land · The Book · Pray the Land">
+<meta property="og:description" content="Thirteen letters from the Golan Heights. The complete Pray the Land book, free for every watchman on the wall.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pray-the-land-tai-golan.netlify.app/assets/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunset over the southern Golan Heights">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
@@ -158,12 +166,16 @@
   .letters { background: var(--basalt-deep); }
   .letter-list { list-style: none; max-width: 34rem; margin: 0 auto; }
   .letter-list li {
+    border-bottom: 1px solid rgba(141,151,163,.18);
+  }
+  .letter-list a {
     display: flex;
     align-items: baseline;
     gap: 1.1rem;
     padding: .85rem .4rem;
-    border-bottom: 1px solid rgba(141,151,163,.18);
+    color: inherit; text-decoration: none;
   }
+  .letter-list a:hover .letter-name, .letter-list a:focus-visible .letter-name { color: var(--gold); }
   .letter-list li:last-child { border-bottom: none; }
   .letter-num {
     font-size: .85rem;
@@ -246,19 +258,19 @@
   <h2 class="section-title">The thirteen letters</h2>
   <div class="section-rule"></div>
   <ul class="letter-list">
-    <li><span class="letter-num">01</span><span class="letter-name">Standing at the Gates of Hades</span><span class="letter-place">Caesarea Philippi</span></li>
-    <li><span class="letter-num">02</span><span class="letter-name">The Four Friends of Capernaum</span><span class="letter-place">Capernaum</span></li>
-    <li><span class="letter-num">03</span><span class="letter-name">The Hill That Blesses the Broken</span><span class="letter-place">Mount of Beatitudes</span></li>
-    <li><span class="letter-num">04</span><span class="letter-name">What Do These Stones Mean?</span><span class="letter-place">The Jordan River</span></li>
-    <li><span class="letter-num">05</span><span class="letter-name">The First Messenger</span><span class="letter-place">Kursi</span></li>
-    <li><span class="letter-num">06</span><span class="letter-name">Four Stones from the Wall</span><span class="letter-place">The Watchman's Report</span></li>
-    <li><span class="letter-num">07</span><span class="letter-name">The Night the Watchman Rests</span><span class="letter-place">Shabbat, the Golan</span></li>
-    <li><span class="letter-num">08</span><span class="letter-name">The Man on the Hill</span><span class="letter-place">Havat HaChaim, Natur</span></li>
-    <li><span class="letter-num">09</span><span class="letter-name">Three Stones from the Wall</span><span class="letter-place">The Watchman's Report</span></li>
-    <li><span class="letter-num">10</span><span class="letter-name">What the Watchman Sees</span><span class="letter-place">A Word for the Wall</span></li>
-    <li><span class="letter-num">11</span><span class="letter-name">The Mountain That Waits</span><span class="letter-place">The Mount of Olives</span></li>
-    <li><span class="letter-num">12</span><span class="letter-name">The Emptiest Place in the World</span><span class="letter-place">The Holy Sepulchre</span></li>
-    <li><span class="letter-num">13</span><span class="letter-name">The Harbor Where Your Story Set Sail</span><span class="letter-place">Caesarea Maritima</span></li>
+    <li><a href="read.html#letter-01"><span class="letter-num">01</span><span class="letter-name">Standing at the Gates of Hades</span><span class="letter-place">Caesarea Philippi</span></a></li>
+    <li><a href="read.html#letter-02"><span class="letter-num">02</span><span class="letter-name">The Four Friends of Capernaum</span><span class="letter-place">Capernaum</span></a></li>
+    <li><a href="read.html#letter-03"><span class="letter-num">03</span><span class="letter-name">The Hill That Blesses the Broken</span><span class="letter-place">Mount of Beatitudes</span></a></li>
+    <li><a href="read.html#letter-04"><span class="letter-num">04</span><span class="letter-name">What Do These Stones Mean?</span><span class="letter-place">The Jordan River</span></a></li>
+    <li><a href="read.html#letter-05"><span class="letter-num">05</span><span class="letter-name">The First Messenger</span><span class="letter-place">Kursi</span></a></li>
+    <li><a href="read.html#letter-06"><span class="letter-num">06</span><span class="letter-name">Four Stones from the Wall</span><span class="letter-place">The Watchman's Report</span></a></li>
+    <li><a href="read.html#letter-07"><span class="letter-num">07</span><span class="letter-name">The Night the Watchman Rests</span><span class="letter-place">Shabbat, the Golan</span></a></li>
+    <li><a href="read.html#letter-08"><span class="letter-num">08</span><span class="letter-name">The Man on the Hill</span><span class="letter-place">Havat HaChaim, Natur</span></a></li>
+    <li><a href="read.html#letter-09"><span class="letter-num">09</span><span class="letter-name">Three Stones from the Wall</span><span class="letter-place">The Watchman's Report</span></a></li>
+    <li><a href="read.html#letter-10"><span class="letter-num">10</span><span class="letter-name">What the Watchman Sees</span><span class="letter-place">A Word for the Wall</span></a></li>
+    <li><a href="read.html#letter-11"><span class="letter-num">11</span><span class="letter-name">The Mountain That Waits</span><span class="letter-place">The Mount of Olives</span></a></li>
+    <li><a href="read.html#letter-12"><span class="letter-num">12</span><span class="letter-name">The Emptiest Place in the World</span><span class="letter-place">The Holy Sepulchre</span></a></li>
+    <li><a href="read.html#letter-13"><span class="letter-num">13</span><span class="letter-name">The Harbor Where Your Story Set Sail</span><span class="letter-place">Caesarea Maritima</span></a></li>
   </ul>
 </section>
 
@@ -281,7 +293,7 @@
   <p class="small">
     Amitai (Tai) Elon · Havat HaChaim · Natur · Golan Heights, Israel<br>
     <a href="index.html">The letters live here</a> &nbsp;·&nbsp; <a href="stand.html">Stand with the Land</a><br>
-    WhatsApp +972-54-444-2054
+    <a href="https://wa.me/972544442054">WhatsApp +972-54-444-2054</a>
   </p>
 </footer>
 

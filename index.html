@@ -8,6 +8,11 @@
 <meta property="og:title" content="Pray the Land · Havat HaChaim">
 <meta property="og:description" content="A weekly prayer from the land where it happened. A wall of watchmen praying for Israel across the world.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://pray-the-land-tai-golan.netlify.app/assets/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunset over the southern Golan Heights">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
@@ -42,11 +47,23 @@
   nav .links a:hover{color:var(--gold)}
   nav .links .navjoin{border:1px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:2px}
   nav .links .navjoin:hover{background:rgba(201,162,39,.14);color:var(--gold)}
-  @media(max-width:680px){ nav .links a:not(.navjoin){display:none} }
+  nav .menu{display:contents}
+  nav .menubtn{display:none}
+  @media(max-width:680px){
+    nav .links{gap:12px}
+    nav .menubtn:not([hidden]){display:block;font-family:var(--body);font-size:13.5px;letter-spacing:.04em;color:var(--parchment-dim);
+      background:none;border:0;padding:12px 8px;cursor:pointer}
+    nav .menu{display:none}
+    nav.open{background:rgba(21,17,13,.98);border-bottom-color:#3a322a}
+    nav.open .menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:rgba(21,17,13,.98);border-bottom:1px solid #3a322a;padding:6px clamp(20px,5vw,52px) 14px}
+    nav.open .menu a{padding:13px 0;font-size:16px}
+  }
+  nav a:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
     text-align:center;padding:120px 24px 90px;overflow:hidden;background:#0f0c08}
-  .hero-photo{position:absolute;inset:0;z-index:0;background-image:url('images/hero-sunset.jpg');
+  .hero-photo{position:absolute;inset:0;z-index:0;background-image:url('images/hero-sunset.webp');
     background-size:cover;background-position:center;}
   .hero-photo::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg, rgba(12,10,7,.72) 0%, rgba(20,15,10,.58) 42%, rgba(28,20,12,.66) 100%);}
@@ -64,16 +81,16 @@
   .hero-content{position:relative;z-index:2;max-width:760px}
   @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
   .hero-content>*{animation:fadeUp 1.1s ease both}
-  .hero .eyebrow{color:var(--gold);animation-delay:.15s}
+  .hero .eyebrow{color:var(--gold);animation-delay:.05s}
   .hero h1{font-family:var(--display);color:var(--warm-white);font-weight:500;font-size:clamp(52px,11vw,118px);
-    line-height:1;letter-spacing:.01em;margin:20px 0 0;animation-delay:.45s}
+    line-height:1;letter-spacing:.01em;margin:20px 0 0;animation-delay:.15s}
   .hero .sub{font-family:var(--display);font-style:italic;color:var(--parchment-dim);font-size:clamp(20px,3.4vw,34px);
-    margin-top:16px;animation-delay:1.05s}
+    margin-top:16px;animation-delay:.3s}
   .hero .verse{color:var(--warm-white);max-width:540px;margin:32px auto 0;font-size:clamp(15px,2vw,18px);
-    font-style:italic;line-height:1.7;animation-delay:1.5s}
-  .hero .vref{color:var(--gold);letter-spacing:.2em;font-size:12px;margin-top:10px;animation-delay:1.9s}
-  .hero .heb{color:var(--gold);direction:rtl;font-size:clamp(17px,2.4vw,23px);margin-top:8px;animation-delay:2.2s}
-  .hero .cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation-delay:2.6s}
+    font-style:italic;line-height:1.7;animation-delay:.45s}
+  .hero .vref{color:var(--gold);letter-spacing:.2em;font-size:12px;margin-top:10px;animation-delay:.55s}
+  .hero .heb{color:var(--gold);direction:rtl;font-size:clamp(17px,2.4vw,23px);margin-top:8px;animation-delay:.6s}
+  .hero .cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation-delay:.7s}
   .btn{font-family:var(--body);font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;
     padding:15px 30px;border-radius:2px;display:inline-block;transition:transform .2s ease,background .2s ease}
   .btn-gold{background:var(--gold);color:var(--basalt)}
@@ -113,7 +130,7 @@
   .card .k{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700}
   .card h3{font-family:var(--display);font-weight:500;font-size:28px;color:var(--warm-white);margin:12px 0 10px}
   .card p{font-size:15.5px;color:var(--muted);flex:1}
-  .card .go{margin-top:18px;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--gold);text-decoration:none}
+  .card .go{margin-top:8px;padding:10px 0;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--gold);text-decoration:none}
   .card .go:hover{text-decoration:underline}
   @media(max-width:680px){.cards{grid-template-columns:1fr}}
 
@@ -158,6 +175,9 @@
   footer .rule{width:90px;height:2px;background:var(--gold);margin:28px auto}
   footer .sig{font-size:12px;letter-spacing:.16em;color:var(--muted);line-height:2.1}
   footer a{color:var(--gold);text-decoration:none}
+  footer .more{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px;max-width:640px;margin:0 auto 28px;
+    padding:0;background:none;border:0;backdrop-filter:none}
+  footer .more a{padding:9px 0;font-size:14.5px;letter-spacing:.03em}
 
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;transition:none!important}
@@ -176,11 +196,14 @@
 <nav id="nav">
   <a class="brand" href="#top">Pray the <span>Land</span></a>
   <div class="links">
+    <div class="menu" id="menu">
     <a href="/films.html">The Films</a>
     <a href="/book/">The Book</a>
     <a href="#read">The Letters</a>
     <a href="#farm">The Farm</a>
     <a href="#heal">House of Healing</a>
+    </div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
     <a class="navjoin" href="#join">Join the Wall</a>
   </div>
 </nav>
@@ -202,6 +225,8 @@
     </div>
   </div>
 </header>
+
+<main>
 
 <div class="seam"></div>
 
@@ -282,7 +307,7 @@
     <h2 class="rise">Havat HaChaim &mdash; the Farm of Life</h2>
     <p class="lead rise">Thirty three dunams on a hill in the southern Golan, within sight of the Sea of Galilee. A place of hospitality, retreat, and rest, built by hand through hard years of war and emptied trails. The mountain is still standing, and so is the work.</p>
     <div class="photo-frame rise">
-      <img src="images/farm-gathering.jpg" alt="A gathering at Havat HaChaim, the great dome glowing in the evening light" loading="lazy">
+      <img src="images/farm-gathering.jpg" width="1400" height="1050" alt="A gathering at Havat HaChaim, the great dome glowing in the evening light" loading="lazy">
       <div class="cap">An evening gathering beneath the dome · Havat HaChaim</div>
     </div>
     <div class="heal" id="heal">
@@ -291,8 +316,8 @@
       <p>From the day of October 7, even through our own hardest season, the farm gave itself to a calling larger than tourism. We open our gates to the survivors of the Nova festival and to soldiers, families, and wounded souls across Israel who carry the trauma of this war. We hold gatherings of healing here, where the quiet of the Golan, the open sky, and the presence of others who understand begin to mend what the violence tore. That is the truest thing this land does. It heals.</p>
     </div>
     <div class="family rise">
-      <figure><img src="images/family-kids.jpg" alt="Tai's three children together at the farm" loading="lazy"></figure>
-      <figure><img src="images/tai-daughter.jpg" alt="Tai with his daughter at Havat HaChaim" loading="lazy"></figure>
+      <figure><img src="images/family-kids.jpg" width="1000" height="750" alt="Tai's three children together at the farm" loading="lazy"></figure>
+      <figure><img src="images/tai-daughter.jpg" width="1000" height="750" alt="Tai with his daughter at Havat HaChaim" loading="lazy"></figure>
     </div>
     <p class="famcap rise">The family behind the farm. A guide, a father, and the hill they call home.</p>
   </div>
@@ -322,16 +347,27 @@
   <div class="wrap">
     <h2 class="rise">Stand with the farm</h2>
     <p class="lead rise">The letters are free and always will be. If your heart moves you to help sustain the farm and its work of healing, every gift is received with thanks and prayer.</p>
-    <p class="rise">Give through PayPal at <span class="paypal">amitai.elon@gmail.com</span></p>
+    <p class="rise">Give through PayPal at <a class="paypal" href="https://paypal.me/amitaielon">paypal.me/amitaielon</a><br>or to <span class="paypal">amitai.elon@gmail.com</span></p>
     <p class="rise" style="color:var(--gold-deep);margin-top:24px;font-style:italic">&ldquo;Go home to your friends and tell them how much the Lord has done for you.&rdquo; &mdash; Mark 5:19</p>
   </div>
 </section>
 
 <div class="seam"></div>
 
+</main>
+
 <footer>
   <div class="word">The covenant holds.<br>The gates shall not prevail.</div>
   <div class="rule"></div>
+  <nav class="more" aria-label="More from Pray the Land">
+    <a href="/films.html">The Films</a>
+    <a href="/letters.html">The Letters</a>
+    <a href="/book/">Walking into the Pages</a>
+    <a href="/book.html">Letters from the Land</a>
+    <a href="/wall-of-light.html">The Wall of Light</a>
+    <a href="/from-above.html">From Above</a>
+    <a href="/commission.html">A Film for Your Church</a>
+  </nav>
   <div class="sig">
     WITH LOVE, AND WITH FAITH<br><br>
     AMITAI (TAI) ELON &middot; HAVAT HACHAIM &middot; NATUR<br>GOLAN HEIGHTS, ISRAEL<br>
@@ -352,6 +388,17 @@
       entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
     },{threshold:.14});
     els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+<script>
+  (function(){
+    var nav=document.querySelector('nav'),b=nav.querySelector('.menubtn'),m=nav.querySelector('.menu');
+    b.hidden=false;
+    function set(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';}
+    b.addEventListener('click',function(){set(!nav.classList.contains('open'));});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);b.focus();}});
   })();
 </script>
 </body>

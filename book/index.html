@@ -8,6 +8,11 @@
 <meta property="og:title" content="Walking into the Pages · A Companion to the Land of the Bible">
 <meta property="og:description" content="Sixty-five holy sites from Dan to the Red Sea. Read it online, one page a day, or download the whole book free.">
 <meta property="og:type" content="book">
+<meta property="og:image" content="https://pray-the-land-tai-golan.netlify.app/assets/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunset over the southern Golan Heights">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
@@ -243,7 +248,9 @@
     return { word:'', rest:s };
   }
 
-  function show(id){
+  var HOME_TITLE = document.title;
+  function show(id, title){
+    document.title = title ? title + ' · Walking into the Pages' : HOME_TITLE;
     document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
     document.getElementById(id).classList.add('on');
     window.scrollTo(0,0);
@@ -290,7 +297,7 @@
     });
     if(current !== null) html += '</div></div>';
     wrap.innerHTML = html;
-    show('v-toc');
+    show('v-toc', 'The Site Library');
   }
 
   function pagerLink(s, cls, dir){
@@ -333,7 +340,7 @@
       this.classList.toggle('on', on);
       this.textContent = on ? '✓ Prayed at '+s.title : 'I prayed this page';
     });
-    show('v-site');
+    show('v-site', s.title);
   }
 
   function route(){
