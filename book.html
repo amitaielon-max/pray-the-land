@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  /* The Walking into the Pages reader used to live at /book/. Old links to a
+     place in it (/book/#/site/3) go on to its new address. */
+  if (location.hash.indexOf('#/') === 0) location.replace('/walking-into-the-pages/' + location.hash);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Letters from the Land · The Book · Pray the Land</title>
