@@ -248,7 +248,9 @@
     return { word:'', rest:s };
   }
 
-  function show(id){
+  var HOME_TITLE = document.title;
+  function show(id, title){
+    document.title = title ? title + ' · Walking into the Pages' : HOME_TITLE;
     document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
     document.getElementById(id).classList.add('on');
     window.scrollTo(0,0);
@@ -295,7 +297,7 @@
     });
     if(current !== null) html += '</div></div>';
     wrap.innerHTML = html;
-    show('v-toc');
+    show('v-toc', 'The Site Library');
   }
 
   function pagerLink(s, cls, dir){
@@ -338,7 +340,7 @@
       this.classList.toggle('on', on);
       this.textContent = on ? '✓ Prayed at '+s.title : 'I prayed this page';
     });
-    show('v-site');
+    show('v-site', s.title);
   }
 
   function route(){

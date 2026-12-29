@@ -24,7 +24,7 @@
   html{scroll-behavior:smooth}
   body{font-family:var(--body);background:var(--parchment);color:var(--ink);line-height:1.8}
   a{color:var(--gold-deep)}
-  nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  nav:not(.contents){position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
     padding:14px clamp(20px,5vw,52px);background:rgba(21,17,13,.95);border-bottom:1px solid #3a322a;backdrop-filter:blur(8px)}
   nav .brand{font-family:var(--display);font-size:20px;color:var(--warm-white);text-decoration:none}
   nav .brand span{color:var(--gold)}
@@ -39,9 +39,16 @@
   .book{max-width:680px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(22px,6vw,40px)}
   .letter{padding:clamp(36px,6vw,56px) 0;border-bottom:1px solid #e0d7c0}
   .letter:last-child{border-bottom:none}
+  .letter{scroll-margin-top:52px}
+  .contents ol{list-style:none;border-top:1px solid #e0d7c0}
+  .contents li{border-bottom:1px solid #e0d7c0}
+  .contents a{display:block;padding:12px 4px;font-family:var(--display);font-size:21px;line-height:1.3;color:var(--basalt);text-decoration:none}
+  .contents a:hover{color:var(--gold-deep)}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   .kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;text-align:center}
   .letter h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.5vw,40px);color:var(--basalt);text-align:center;margin:10px 0 4px;line-height:1.12}
-  .place{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .place{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);text-align:center}
   .scripture{font-style:italic;font-size:clamp(17px,2.4vw,20px);text-align:center;color:var(--ink);margin:20px auto 4px;max-width:540px;line-height:1.5}
   .ref{font-size:11px;letter-spacing:.18em;color:var(--gold-deep);text-align:center;font-weight:700}
   .heb{text-align:center;color:var(--olive);direction:rtl;margin-top:6px;font-size:17px}
@@ -80,7 +87,20 @@
 
 <div class="book">
 
-  <div class="letter">
+  <nav class="contents" aria-label="The letters">
+    <ol>
+      <li><a href="#standing-at-the-gates-of-hades">Standing at the Gates of Hades</a></li>
+      <li><a href="#the-four-friends-of-capernaum">The Four Friends of Capernaum</a></li>
+      <li><a href="#the-hill-that-blesses-the-broken">The Hill That Blesses the Broken</a></li>
+      <li><a href="#what-do-these-stones-mean">What Do These Stones Mean?</a></li>
+      <li><a href="#the-first-messenger">The First Messenger</a></li>
+      <li><a href="#the-man-on-the-hill">The Man on the Hill</a></li>
+      <li><a href="#four-stones-from-the-wall">Four Stones from the Wall</a></li>
+      <li><a href="#three-stones-from-the-wall">Three Stones from the Wall</a></li>
+    </ol>
+  </nav>
+
+  <div class="letter" id="standing-at-the-gates-of-hades">
     <div class="kicker">Pray the Land · Week One</div>
     <h2>Standing at the Gates of Hades</h2>
     <div class="place">Caesarea Philippi · The Springs of Banias</div>
@@ -91,7 +111,7 @@
     <div class="pray"><div class="lbl">Pray This With Me</div><div class="text">Lord, we stand together at the gates. You said the gates shall not prevail. So we are not afraid of gates. Guard this land. Guard these families. Guard Your church. Amen.</div></div>
   </div>
 
-  <div class="letter">
+  <div class="letter" id="the-four-friends-of-capernaum">
     <div class="kicker">Pray the Land · Week Two</div>
     <h2>The Four Friends of Capernaum</h2>
     <div class="place">Capernaum · The Town of Jesus</div>
@@ -102,7 +122,7 @@
     <div class="pray"><div class="lbl">Pray This With Me</div><div class="text">Lord, we come to You carrying each other. Whoever cannot carry their own weight today, we lower them to You right now, through the roof if we must. See our faith. Heal our friend. Amen.</div></div>
   </div>
 
-  <div class="letter">
+  <div class="letter" id="the-hill-that-blesses-the-broken">
     <div class="kicker">Pray the Land · Week Three</div>
     <h2>The Hill That Blesses the Broken</h2>
     <div class="place">The Mount of Beatitudes · Above the Sea of Galilee</div>
@@ -114,7 +134,7 @@
     <div class="pray"><div class="lbl">Pray This With Me</div><div class="text">Lord, You blessed the mourners before You blessed anyone else. So we bring You ours. Every empty chair. Every heavy heart. Comfort them the way only You can. Amen.</div></div>
   </div>
 
-  <div class="letter">
+  <div class="letter" id="what-do-these-stones-mean">
     <div class="kicker">Pray the Land · Week Four</div>
     <h2>What Do These Stones Mean?</h2>
     <div class="place">The Jordan River · The Twelve Stones</div>
@@ -126,7 +146,7 @@
     <div class="pray"><div class="lbl">Pray This With Me</div><div class="text">Lord, You commanded us to remember out loud. So today we stack our stones. Let our children find our faith standing on the riverbank. Amen.</div></div>
   </div>
 
-  <div class="letter">
+  <div class="letter" id="the-first-messenger">
     <div class="kicker">A Letter from the Land · Kursi</div>
     <h2>The First Messenger</h2>
     <div class="place">The Eastern Shore · Below the Golan</div>
@@ -137,7 +157,7 @@
     <div class="pray"><div class="lbl">Pray This With Me</div><div class="text">Lord, You crossed a stormy sea for one broken man. Heal what no chains can hold in our lives. And make every one of us a messenger. Amen.</div></div>
   </div>
 
-  <div class="letter">
+  <div class="letter" id="the-man-on-the-hill">
     <div class="kicker">A Letter from the Land · The Man on the Hill</div>
     <h2>The Man on the Hill</h2>
     <div class="place">An Introduction · Havat HaChaim, Golan Heights</div>
@@ -148,7 +168,7 @@
     <div class="pray"><div class="lbl">Pray This With Me</div><div class="text">Father, You know each of us by name. Thank You that none of us are strangers in Your story. Comfort the fathers and the children and the ones who miss someone tonight. And keep this strange and beautiful family praying as one. Amen.</div></div>
   </div>
 
-  <div class="letter">
+  <div class="letter" id="four-stones-from-the-wall">
     <div class="kicker">The Watchman's Report · Edition One</div>
     <h2>Four Stones from the Wall</h2>
     <div class="scripture">&ldquo;I have posted watchmen on your walls, O Jerusalem.&rdquo;</div>
@@ -172,7 +192,7 @@
     <div class="pray"><div class="lbl">The Watchman's Word</div><div class="text">The covenant holds. The gates shall not prevail.</div></div>
   </div>
 
-  <div class="letter">
+  <div class="letter" id="three-stones-from-the-wall">
     <div class="kicker">The Watchman's Report · Edition Two</div>
     <h2>Three Stones from the Wall</h2>
     <div class="scripture">&ldquo;They will never be silent, day or night.&rdquo;</div>
