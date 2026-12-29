@@ -53,7 +53,19 @@
   nav .links a.here{color:var(--gold)}
   nav .links .navjoin{border:1px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:2px}
   nav .links .navjoin:hover{background:rgba(201,162,39,.14);color:var(--gold)}
-  @media(max-width:680px){ nav .links a:not(.navjoin){display:none} }
+  nav .menu{display:contents}
+  nav .menubtn{display:none}
+  @media(max-width:680px){
+    nav .links{gap:12px}
+    nav .menubtn:not([hidden]){display:block;font-family:var(--body);font-size:13.5px;letter-spacing:.04em;color:var(--parchment-dim);
+      background:none;border:0;padding:12px 8px;cursor:pointer}
+    nav .menu{display:none}
+    nav.open{background:rgba(21,17,13,.98);border-bottom-color:#3a322a}
+    nav.open .menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:rgba(21,17,13,.98);border-bottom:1px solid #3a322a;padding:6px clamp(20px,5vw,52px) 14px}
+    nav.open .menu a{padding:13px 0;font-size:16px}
+  }
+  nav a:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   .head{background:radial-gradient(120% 90% at 50% 115%, #3a2c12 0%, #241a10 34%, var(--basalt) 66%);
     color:var(--warm-white);text-align:center;padding:clamp(70px,10vw,120px) 24px clamp(56px,8vw,90px)}
@@ -139,9 +151,12 @@
 <nav>
   <a class="brand" href="/">Pray the <span>Land</span></a>
   <div class="links">
+    <div class="menu" id="menu">
     <a href="/">Home</a>
     <a href="/letters.html">The Letters</a>
     <a class="here" href="/films.html">The Films</a>
+    </div>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
     <a class="navjoin" href="/#join">Join the Wall</a>
   </div>
 </nav>
@@ -260,5 +275,16 @@
   </div>
 </footer>
 
+<script>
+  (function(){
+    var nav=document.querySelector('nav'),b=nav.querySelector('.menubtn'),m=nav.querySelector('.menu');
+    b.hidden=false;
+    function set(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';}
+    b.addEventListener('click',function(){set(!nav.classList.contains('open'));});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);b.focus();}});
+  })();
+</script>
 </body>
 </html>
